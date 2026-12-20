@@ -136,3 +136,44 @@ The lab-data directory is excluded from Git tracking.
 
 No production cryptographic keys or confidential
 organizational information are used.
+## 10. Negative Testing: Ciphertext Tampering
+
+### Objective
+
+Evaluate the behaviour of ML-KEM-768 when a ciphertext
+is modified before decapsulation.
+
+### Test Procedure
+
+1. Generate a valid ML-KEM-768 ciphertext.
+2. Create a copy of the ciphertext.
+3. Modify one bit in the copied ciphertext.
+4. Decapsulate the modified ciphertext using the original private key.
+5. Compare the resulting shared secret with the original shared secret.
+
+### Test Execution
+
+```bash
+bash test-ciphertext-tampering.sh
+```
+
+### Observed Result
+
+PASS: Modified ciphertext produced a different shared secret.
+
+### Assurance Interpretation
+
+The test demonstrated that modifying one bit of the
+ciphertext resulted in a different shared secret.
+
+This behaviour is consistent with ML-KEM's implicit
+rejection mechanism.
+
+### Limitations
+
+This test does not independently establish:
+
+- Resistance to all ciphertext manipulation attacks.
+- Correctness of the underlying cryptographic implementation.
+- Protection against side-channel attacks.
+- Security of the complete communication protocol.
